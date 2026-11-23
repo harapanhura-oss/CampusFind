@@ -1,0 +1,65 @@
+<?php
+require_once __DIR__ . '/config/database.php';
+$pageTitle = 'CampusFind - Cari, Laporkan, Temukan';
+require __DIR__ . '/includes/header.php';
+require __DIR__ . '/includes/navbar.php';
+
+$latest = $pdo->query("SELECT l.*, k.nama_kategori FROM laporan_barang l LEFT JOIN kategori k ON k.id=l.kategori_id WHERE l.status <> 'Menunggu Verifikasi' ORDER BY l.created_at DESC LIMIT 6")->fetchAll();
+$totalUsers = (int)$pdo->query("SELECT COUNT(*) FROM users")->fetchColumn();
+$lost = (int)$pdo->query("SELECT COUNT(*) FROM laporan_barang WHERE jenis_laporan='Kehilangan'")->fetchColumn();
+$found = (int)$pdo->query("SELECT COUNT(*) FROM laporan_barang WHERE jenis_laporan='Ditemukan'")->fetchColumn();
+$returned = (int)$pdo->query("SELECT COUNT(*) FROM laporan_barang WHERE status='Selesai'")->fetchColumn();
+?>
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <h1>Temukan Barangmu,<br><span>Kembalikan Senyummu.</span></h1>
+                <p>Platform informasi barang hilang dan ditemukan untuk membantu mahasiswa menemukan kembali barang miliknya di lingkungan kampus.</p>
+                <div class="hero-actions">
+                    <a class="btn" href="<?= e(base_url('pages/cari-barang.php')) ?>"><i class="fa-solid fa-magnifying-glass"></i> Cari Barang</a>
+                    <a class="btn btn-outline" href="<?= e(base_url('pages/laporan.php')) ?>"><i class="fa-solid fa-plus"></i> Laporkan Barang</a>
+                </div>
+                <form class="search-box" action="<?= e(base_url('pages/cari-barang.php')) ?>">
+                    <input name="q" placeholder="Cari nama barang atau lokasi..." aria-label="Cari barang">
+                    <button type="submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </div>
+            <div class="hero-art"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+        </div>
+    </section>
+    <section class="quick"><div class="container quick-grid">
+        <a class="quick-card" href="<?= e(base_url('pages/laporan.php')) ?>"><span class="quick-icon"><i class="fa-solid fa-circle-exclamation"></i></span><div><strong>Lapor Barang Hilang</strong><br><small class="muted">Buat laporan kehilangan</small></div></a>
+        <a class="quick-card" href="<?= e(base_url('pages/laporan.php')) ?>"><span class="quick-icon"><i class="fa-solid fa-hand-holding-heart"></i></span><div><strong>Lapor Barang Ditemukan</strong><br><small class="muted">Bantu temukan pemilik</small></div></a>
+        <a class="quick-card" href="#statistik"><span class="quick-icon"><i class="fa-solid fa-chart-column"></i></span><div><strong>Lihat Statistik</strong><br><small class="muted">Aktivitas portal</small></div></a>
+        <a class="quick-card" href="<?= e(base_url('pages/bantuan.php')) ?>"><span class="quick-icon"><i class="fa-solid fa-book-open"></i></span><div><strong>Panduan Penggunaan</strong><br><small class="muted">Pelajari cara memakai</small></div></a>
+    </div></section>
+    <section class="section"><div class="container">
+        <div class="section-head"><div><small class="muted">Pembaruan terkini</small><h2>Barang Terbaru</h2></div><a class="btn btn-outline" href="<?= e(base_url('pages/cari-barang.php')) ?>">Lihat Semua</a></div>
+        <?php if (!$latest): ?><div class="alert">Belum ada laporan barang.</div><?php else: ?><div class="item-grid">
+        <?php foreach($latest as $item):
+            $image = $item['foto'] ? base_url('uploads/barang/' . $item['foto']) : '';
+        ?><article class="item-card">
+            <div class="item-image"><?= $image ? '<img src="'.e($image).'" alt="'.e($item['nama_barang']).'">' : '<i class="fa-solid fa-box-open"></i>' ?></div>
+            <div class="item-body">
+                <span class="badge <?= $item['jenis_laporan']==='Kehilangan'?'badge-lost':'badge-found' ?>"><?= e($item['jenis_laporan']) ?></span>
+                <h3><?= e($item['nama_barang']) ?></h3>
+                <div class="item-meta"><span><i class="fa-solid fa-location-dot"></i> <?= e($item['lokasi'] ?: '-') ?></span><span><i class="fa-solid fa-calendar"></i> <?= e(date('d M Y',strtotime($item['created_at']))) ?></span></div>
+                <a class="btn btn-outline" href="<?= e(base_url('pages/detail-barang.php?id='.$item['id'])) ?>">Lihat Detail</a>
+            </div>
+        </article><?php endforeach; ?></div><?php endif; ?>
+    </div></section>
+    <section class="section" id="statistik" style="background:#fff"><div class="container"><div class="section-head"><div><small class="muted">Ringkasan portal</small><h2>Statistik CampusFind</h2></div></div><div class="stats-grid">
+        <div class="stat-card"><i class="fa-solid fa-magnifying-glass"></i><strong><?= $lost ?></strong><span>Barang Hilang</span></div>
+        <div class="stat-card"><i class="fa-solid fa-hand-holding"></i><strong><?= $found ?></strong><span>Barang Ditemukan</span></div>
+        <div class="stat-card"><i class="fa-solid fa-circle-check"></i><strong><?= $returned ?></strong><span>Barang Dikembalikan</span></div>
+        <div class="stat-card"><i class="fa-solid fa-users"></i><strong><?= $totalUsers ?></strong><span>Pengguna Terdaftar</span></div>
+    </div></div></section>
+    <section class="section"><div class="container"><div class="section-head"><div><small class="muted">Tetap aman dan teliti</small><h2>Tips dan Panduan</h2></div></div><div class="tips-grid">
+        <div class="tip-card"><strong>Isi informasi lengkap</strong><p class="muted">Cantumkan ciri khusus agar barang mudah dikenali.</p></div>
+        <div class="tip-card"><strong>Unggah foto jelas</strong><p class="muted">Foto membantu proses pencarian dan verifikasi.</p></div>
+        <div class="tip-card"><strong>Pastikan lokasi sesuai</strong><p class="muted">Sebutkan lokasi spesifik di area kampus.</p></div>
+        <div class="tip-card"><strong>Hubungi petugas</strong><p class="muted">Segera laporkan jika barang bernilai tinggi.</p></div>
+    </div></div></section>
+</main>
+<?php require __DIR__ . '/includes/footer.php'; ?>

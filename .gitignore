@@ -1,0 +1,2 @@
+uploads/barang/*
+!uploads/barang/.gitkeep
