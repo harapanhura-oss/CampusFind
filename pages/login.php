@@ -33,9 +33,9 @@ require __DIR__ . '/../includes/navbar.php';
         <?php if($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
         <div class="form-group"><label>Email atau NIM</label><input class="form-control" name="identity" value="<?= e($_POST['identity']??'') ?>" required></div>
         <div class="form-group"><label>Password</label><div class="password-wrap"><input class="form-control" type="password" name="password" id="login-password" required><button type="button" class="toggle-password" data-target="#login-password"><i class="fa-solid fa-eye"></i></button></div></div>
-        <div class="form-group" style="display:flex;justify-content:space-between"><label><input type="checkbox" name="remember"> Ingat Saya</label><a href="#">Lupa Password?</a></div>
-        <button class="btn btn-purple" style="width:100%">Masuk</button>
-        <p style="text-align:center">Belum punya akun? <a href="<?= e(base_url('pages/register.php')) ?>"><strong>Daftar Sekarang</strong></a></p>
+        <div class="form-group auth-options"><label><input type="checkbox" name="remember"> Ingat Saya</label><a href="#">Lupa Password?</a></div>
+        <button class="btn btn-purple auth-submit">Masuk</button>
+        <p class="auth-switch">Belum punya akun? <a href="<?= e(base_url('pages/register.php')) ?>"><strong>Daftar Sekarang</strong></a></p>
     </form></div>
 </main>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

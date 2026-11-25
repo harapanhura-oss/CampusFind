@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/config/database.php';
 $pageTitle = 'CampusFind - Cari, Laporkan, Temukan';
 require __DIR__ . '/includes/header.php';
@@ -25,7 +25,11 @@ $returned = (int)$pdo->query("SELECT COUNT(*) FROM laporan_barang WHERE status='
                     <button type="submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </form>
             </div>
-            <div class="hero-art"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+            <div class="hero-art">
+                <img src="<?= e(base_url('assets/images/hero-search.svg')) ?>" alt="Mahasiswa mencari barang hilang dengan kaca pembesar">
+                <span class="floating-object object-one"><i class="fa-solid fa-key"></i></span>
+                <span class="floating-object object-two"><i class="fa-solid fa-book"></i></span>
+            </div>
         </div>
     </section>
     <section class="quick"><div class="container quick-grid">
@@ -49,11 +53,11 @@ $returned = (int)$pdo->query("SELECT COUNT(*) FROM laporan_barang WHERE status='
             </div>
         </article><?php endforeach; ?></div><?php endif; ?>
     </div></section>
-    <section class="section" id="statistik" style="background:#fff"><div class="container"><div class="section-head"><div><small class="muted">Ringkasan portal</small><h2>Statistik CampusFind</h2></div></div><div class="stats-grid">
-        <div class="stat-card"><i class="fa-solid fa-magnifying-glass"></i><strong><?= $lost ?></strong><span>Barang Hilang</span></div>
-        <div class="stat-card"><i class="fa-solid fa-hand-holding"></i><strong><?= $found ?></strong><span>Barang Ditemukan</span></div>
-        <div class="stat-card"><i class="fa-solid fa-circle-check"></i><strong><?= $returned ?></strong><span>Barang Dikembalikan</span></div>
-        <div class="stat-card"><i class="fa-solid fa-users"></i><strong><?= $totalUsers ?></strong><span>Pengguna Terdaftar</span></div>
+    <section class="section" id="statistik"><div class="container"><div class="section-head"><div><small class="muted">Ringkasan portal</small><h2>Statistik CampusFind</h2></div></div><div class="stats-grid">
+        <div class="stat-card"><i class="fa-solid fa-magnifying-glass"></i><strong data-count="<?= (int)$lost ?>">0</strong><span>Barang Hilang</span></div>
+        <div class="stat-card"><i class="fa-solid fa-hand-holding"></i><strong data-count="<?= (int)$found ?>">0</strong><span>Barang Ditemukan</span></div>
+        <div class="stat-card"><i class="fa-solid fa-circle-check"></i><strong data-count="<?= (int)$returned ?>">0</strong><span>Barang Dikembalikan</span></div>
+        <div class="stat-card"><i class="fa-solid fa-users"></i><strong data-count="<?= (int)$totalUsers ?>">0</strong><span>Pengguna Terdaftar</span></div>
     </div></div></section>
     <section class="section"><div class="container"><div class="section-head"><div><small class="muted">Tetap aman dan teliti</small><h2>Tips dan Panduan</h2></div></div><div class="tips-grid">
         <div class="tip-card"><strong>Isi informasi lengkap</strong><p class="muted">Cantumkan ciri khusus agar barang mudah dikenali.</p></div>
@@ -61,5 +65,16 @@ $returned = (int)$pdo->query("SELECT COUNT(*) FROM laporan_barang WHERE status='
         <div class="tip-card"><strong>Pastikan lokasi sesuai</strong><p class="muted">Sebutkan lokasi spesifik di area kampus.</p></div>
         <div class="tip-card"><strong>Hubungi petugas</strong><p class="muted">Segera laporkan jika barang bernilai tinggi.</p></div>
     </div></div></section>
+    <section class="section how-section"><div class="container">
+        <div class="section-head"><div><small class="muted">Alur sederhana</small><h2>Cara Kerja CampusFind</h2></div></div>
+        <div class="how-grid">
+            <article class="how-step reveal"><span>1</span><h3>Laporkan atau Cari</h3><p>Buat laporan barang hilang atau temukan laporan yang sesuai dengan item Anda.</p></article>
+            <article class="how-step reveal"><span>2</span><h3>Ajukan Klaim</h3><p>Sampaikan bukti kepemilikan secara aman melalui formulir klaim pada detail barang.</p></article>
+            <article class="how-step reveal"><span>3</span><h3>Verifikasi dan Temukan</h3><p>Petugas memverifikasi laporan dan klaim sebelum koordinasi pengembalian dilakukan.</p></article>
+        </div>
+    </div></section>
+    <div class="container">
+        <aside class="cta-banner reveal"><div><h2>Barang Anda belum ditemukan?</h2><p>Buat laporan sekarang agar komunitas kampus dapat membantu pencariannya.</p></div><a class="btn" href="<?= e(base_url('pages/laporan.php')) ?>"><i class="fa-solid fa-plus"></i> Laporkan Barang</a></aside>
+    </div>
 </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>

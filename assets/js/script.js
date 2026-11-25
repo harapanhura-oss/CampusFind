@@ -2,7 +2,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const currentPath=window.location.pathname.replace(/\/+$/, '');
   document.querySelectorAll('.nav-menu > a').forEach(link=>{
     const linkPath=new URL(link.href).pathname.replace(/\/+$/, '');
-    if(linkPath===currentPath || (currentPath.endsWith('/index.php') && linkPath.endsWith('/CampusFind'))) {
+    const isHome=currentPath.endsWith('/') || currentPath.endsWith('/index.php');
+    if(linkPath===currentPath || (isHome && linkPath.endsWith('/CampusFind')) || (isHome && linkPath.endsWith('/index.php'))) {
       link.classList.add('active');
     }
   });
@@ -33,5 +34,21 @@ document.addEventListener('DOMContentLoaded',()=>{
       const preview=document.querySelector(input.dataset.preview);
       if(input.files[0]&&preview){preview.src=URL.createObjectURL(input.files[0]);preview.style.display='block';}
     });
+  });
+  document.querySelectorAll('.reveal').forEach(element=>{
+    element.classList.add('visible');
+  });
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(element=>{
+    const target=Number(element.dataset.count)||0;
+    if(reduceMotion||target===0){element.textContent=target;return;}
+    const duration=800;
+    const started=performance.now();
+    const update=(now)=>{
+      const progress=Math.min((now-started)/duration,1);
+      element.textContent=Math.round(target*(1-Math.pow(1-progress,3)));
+      if(progress<1)requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
   });
 });

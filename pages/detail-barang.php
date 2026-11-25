@@ -35,13 +35,13 @@ if($_SERVER['REQUEST_METHOD']==='POST'&&isset($_POST['claim'])){
 <main class="section"><div class="container">
 <?php if($message):?><div class="alert alert-success"><?=e($message)?></div><?php endif;?>
 <a class="muted" href="<?=e(base_url('pages/cari-barang.php'))?>"><i class="fa-solid fa-arrow-left"></i> Kembali ke Pencarian</a>
-<div class="detail-grid" style="margin-top:18px">
- <div class="detail-photo"><?= $item['foto']?'<img src="'.e(base_url('uploads/barang/'.$item['foto'])).'" alt="'.e($item['nama_barang']).'">':'<div style="height:100%;display:grid;place-items:center"><i class="fa-solid fa-box-open" style="font-size:90px;color:var(--violet)"></i></div>' ?></div>
+<div class="detail-grid">
+ <div class="detail-photo"><?= $item['foto']?'<img src="'.e(base_url('uploads/barang/'.$item['foto'])).'" alt="'.e($item['nama_barang']).'">':'<div class="detail-photo-placeholder"><i class="fa-solid fa-box-open"></i></div>' ?></div>
  <div class="detail-info"><span class="badge <?=$item['jenis_laporan']==='Kehilangan'?'badge-lost':'badge-found'?>"><?=e($item['jenis_laporan'])?></span><h1><?=e($item['nama_barang'])?></h1>
  <p><strong>Kategori:</strong> <?=e($item['nama_kategori']??'-')?></p><p><strong>Merek:</strong> <?=e($item['merek']??'-')?></p><p><strong>Warna:</strong> <?=e($item['warna']??'-')?></p><p><strong>Lokasi:</strong> <?=e($item['lokasi']??'-')?></p><p><strong>Tanggal:</strong> <?=e($item['tanggal_kejadian']??'-')?></p><p><strong>Status:</strong> <?=e($item['status'])?></p><p><strong>Deskripsi:</strong><br><?=nl2br(e($item['deskripsi']??'-'))?></p>
  <p><strong>Pelapor:</strong> <?=e($item['nama'])?><br><small class="muted">Informasi kontak hanya digunakan untuk koordinasi pengembalian.</small></p>
  <?php if(!empty($_SESSION['user_id'])):?><button class="btn btn-outline" onclick="document.getElementById('claim-form').style.display='block'"><i class="fa-solid fa-hand"></i> Ajukan Klaim Barang</button><?php else:?><a class="btn btn-outline" href="<?=e(base_url('pages/login.php'))?>">Masuk untuk Mengajukan Klaim</a><?php endif;?>
  </div>
 </div>
-<form id="claim-form" class="contact-card" method="post" style="display:none;margin-top:20px"><input type="hidden" name="claim" value="1"><div class="form-group"><label>Keterangan kepemilikan</label><textarea class="form-control" name="keterangan" rows="4" required></textarea></div><button class="btn btn-purple">Kirim Pengajuan Klaim</button></form>
+<form id="claim-form" class="contact-card claim-form-hidden" method="post"><input type="hidden" name="claim" value="1"><div class="form-group"><label>Keterangan kepemilikan</label><textarea class="form-control" name="keterangan" rows="4" required></textarea></div><button class="btn btn-purple">Kirim Pengajuan Klaim</button></form>
 </div></main><?php require __DIR__.'/../includes/footer.php'; ?>

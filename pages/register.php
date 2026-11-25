@@ -50,7 +50,7 @@ require __DIR__ . '/../includes/navbar.php';
 ?>
 <main class="auth-shell">
     <aside class="auth-side"><i class="fa-solid fa-graduation-cap"></i><h1>CampusFind</h1><p>Bergabunglah dengan komunitas kampus yang saling membantu.</p></aside>
-    <div class="auth-form-wrap"><form class="auth-card" method="post" style="width:min(620px,100%)">
+    <div class="auth-form-wrap"><form class="auth-card register-card" method="post">
         <h1>Buat Akun Baru</h1><p class="muted">Lengkapi data diri Anda</p>
         <?php if($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
         <div class="form-grid">
@@ -68,8 +68,8 @@ require __DIR__ . '/../includes/navbar.php';
         </div>
         <div class="form-group"><label>Nomor Telepon</label><input class="form-control" name="telepon" value="<?= e($_POST['telepon']??'') ?>" required></div>
         <div class="form-group"><label><input type="checkbox" name="agreement"> Saya menyetujui syarat dan ketentuan</label></div>
-        <button class="btn btn-purple" style="width:100%">Daftar Sekarang</button>
-        <p style="text-align:center">Sudah punya akun? <a href="<?= e(base_url('pages/login.php')) ?>"><strong>Masuk</strong></a></p>
+        <button class="btn btn-purple auth-submit">Daftar Sekarang</button>
+        <p class="auth-switch">Sudah punya akun? <a href="<?= e(base_url('pages/login.php')) ?>"><strong>Masuk</strong></a></p>
     </form></div>
 </main>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
             <div class="form-group"><label>Lokasi Ditemukan</label><input class="form-control" name="lokasi" value="<?=e($editData['lokasi']??'')?>" required></div>
         </div></div>
         <div class="form-group"><label>Deskripsi atau Ciri Khusus</label><textarea class="form-control" name="deskripsi" rows="4" required><?=e($editData['deskripsi']??'')?></textarea></div>
-        <div class="form-group"><label>Foto Barang</label><input class="form-control" type="file" name="foto" accept=".jpg,.jpeg,.png,.webp" data-preview="#photo-preview"><img id="photo-preview" style="display:none;width:180px;height:130px;object-fit:cover;border-radius:10px;margin-top:10px"></div>
+        <div class="form-group"><label>Foto Barang</label><input class="form-control" type="file" name="foto" accept=".jpg,.jpeg,.png,.webp" data-preview="#photo-preview"><img id="photo-preview" class="photo-preview"></div>
         <button class="btn btn-purple"><i class="fa-solid fa-paper-plane"></i> Kirim Laporan</button>
     </form>
     </div>
