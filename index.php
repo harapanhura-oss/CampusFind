@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth-check.php';
 $pageTitle = 'CampusFind - Cari, Laporkan, Temukan';
@@ -26,6 +26,7 @@ $returned = (int)$pdo->query("SELECT COUNT(*) FROM laporan_barang WHERE status='
                     <button type="submit" aria-label="Cari"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </form>
             </div>
+<<<<<<< HEAD
             <div class="hero-art peach-hero-art">
                 <img src="<?= e(base_url('assets/images/hero-search.svg')) ?>" alt="Mahasiswa mencari barang hilang dengan kaca pembesar">
                 <span class="floating-object object-one" aria-hidden="true"><i class="fa-solid fa-key"></i></span>
@@ -33,6 +34,12 @@ $returned = (int)$pdo->query("SELECT COUNT(*) FROM laporan_barang WHERE status='
                 <span class="floating-object object-three" aria-hidden="true"><i class="fa-solid fa-mobile-screen-button"></i></span>
                 <span class="floating-object object-four" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
                 <span class="home-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+=======
+            <div class="hero-art">
+                <img src="<?= e(base_url('assets/images/hero-search.svg')) ?>" alt="Mahasiswa mencari barang hilang dengan kaca pembesar">
+                <span class="floating-object object-one"><i class="fa-solid fa-key"></i></span>
+                <span class="floating-object object-two"><i class="fa-solid fa-book"></i></span>
+>>>>>>> dac819d9c4ad5e88e3da0030c7e9c74ac508295b
             </div>
         </div>
     </section>
@@ -57,11 +64,19 @@ $returned = (int)$pdo->query("SELECT COUNT(*) FROM laporan_barang WHERE status='
             </div>
         </article><?php endforeach; ?></div><?php endif; ?>
     </div></section>
+<<<<<<< HEAD
     <section class="section" id="statistik"><div class="container"><div class="section-head reveal"><div><small class="muted">Ringkasan portal</small><h2>Statistik CampusFind</h2></div></div><div class="stats-grid">
         <div class="stat-card reveal"><i class="fa-solid fa-magnifying-glass"></i><strong data-count="<?= (int)$lost ?>">0</strong><span>Barang Hilang</span></div>
         <div class="stat-card reveal"><i class="fa-solid fa-hand-holding"></i><strong data-count="<?= (int)$found ?>">0</strong><span>Barang Ditemukan</span></div>
         <div class="stat-card reveal"><i class="fa-solid fa-circle-check"></i><strong data-count="<?= (int)$returned ?>">0</strong><span>Barang Dikembalikan</span></div>
         <div class="stat-card reveal"><i class="fa-solid fa-users"></i><strong data-count="<?= (int)$totalUsers ?>">0</strong><span>Pengguna Terdaftar</span></div>
+=======
+    <section class="section" id="statistik"><div class="container"><div class="section-head"><div><small class="muted">Ringkasan portal</small><h2>Statistik CampusFind</h2></div></div><div class="stats-grid">
+        <div class="stat-card"><i class="fa-solid fa-magnifying-glass"></i><strong data-count="<?= (int)$lost ?>">0</strong><span>Barang Hilang</span></div>
+        <div class="stat-card"><i class="fa-solid fa-hand-holding"></i><strong data-count="<?= (int)$found ?>">0</strong><span>Barang Ditemukan</span></div>
+        <div class="stat-card"><i class="fa-solid fa-circle-check"></i><strong data-count="<?= (int)$returned ?>">0</strong><span>Barang Dikembalikan</span></div>
+        <div class="stat-card"><i class="fa-solid fa-users"></i><strong data-count="<?= (int)$totalUsers ?>">0</strong><span>Pengguna Terdaftar</span></div>
+>>>>>>> dac819d9c4ad5e88e3da0030c7e9c74ac508295b
     </div></div></section>
     <section class="section"><div class="container"><div class="section-head reveal"><div><small class="muted">Tetap aman dan teliti</small><h2>Tips dan Panduan</h2></div></div><div class="tips-grid">
         <div class="tip-card reveal"><strong>Isi informasi lengkap</strong><p class="muted">Cantumkan ciri khusus agar barang mudah dikenali.</p></div>
@@ -70,7 +85,11 @@ $returned = (int)$pdo->query("SELECT COUNT(*) FROM laporan_barang WHERE status='
         <div class="tip-card reveal"><strong>Hubungi petugas</strong><p class="muted">Segera laporkan jika barang bernilai tinggi.</p></div>
     </div></div></section>
     <section class="section how-section"><div class="container">
+<<<<<<< HEAD
         <div class="section-head reveal"><div><small class="muted">Alur sederhana</small><h2>Cara Kerja CampusFind</h2></div></div>
+=======
+        <div class="section-head"><div><small class="muted">Alur sederhana</small><h2>Cara Kerja CampusFind</h2></div></div>
+>>>>>>> dac819d9c4ad5e88e3da0030c7e9c74ac508295b
         <div class="how-grid">
             <article class="how-step reveal"><span>1</span><h3>Laporkan atau Cari</h3><p>Buat laporan barang hilang atau temukan laporan yang sesuai dengan item Anda.</p></article>
             <article class="how-step reveal"><span>2</span><h3>Ajukan Klaim</h3><p>Sampaikan bukti kepemilikan secara aman melalui formulir klaim pada detail barang.</p></article>

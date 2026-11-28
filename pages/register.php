@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     }
 }
 ?>
+<<<<<<< HEAD
 <main class="auth-shell auth-page peach-login">
     <aside class="auth-side peach-auth-art">
         <div class="pixel-particles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -62,6 +63,11 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     </aside>
     <div class="auth-form-wrap"><form class="auth-card register-card peach-auth-card" method="post">
         <input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>">
+=======
+<main class="auth-shell">
+    <aside class="auth-side"><i class="fa-solid fa-graduation-cap"></i><h1>CampusFind</h1><p>Bergabunglah dengan komunitas kampus yang saling membantu.</p></aside>
+    <div class="auth-form-wrap"><form class="auth-card register-card" method="post">
+>>>>>>> dac819d9c4ad5e88e3da0030c7e9c74ac508295b
         <h1>Buat Akun Baru</h1><p class="muted">Lengkapi data diri Anda</p>
         <?php if($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
         <div class="form-grid">

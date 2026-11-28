@@ -140,6 +140,7 @@ require __DIR__.'/../includes/header.php';
 $stmt=$pdo->prepare("SELECT l.*,k.nama_kategori FROM laporan_barang l LEFT JOIN kategori k ON k.id=l.kategori_id WHERE l.user_id=? ORDER BY l.created_at DESC LIMIT 10");
 $stmt->execute([$uid]);$reports=$stmt->fetchAll();
 ?>
+<<<<<<< HEAD
 <h2>Laporan Terbaru</h2><div class="table-wrap"><table class="table"><thead><tr><th>Nama Barang</th><th>Jenis</th><th>Kategori</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead><tbody>
 <?php if(!$reports):?><tr><td colspan="6">Belum ada laporan.</td></tr><?php else: foreach($reports as$r):?>
 <tr><td><?=e($r['nama_barang'])?></td><td><?=e($r['jenis_laporan'])?></td><td><?=e($r['nama_kategori']??'-')?></td><td><?=e(date('d M Y',strtotime($r['tanggal_kejadian']??$r['created_at'])))?></td><td><?=e($r['status'])?></td><td><a href="<?=e(base_url('pages/detail-barang.php?id='.$r['id']))?>">Detail</a><?php if($r['status']==='Menunggu Verifikasi'):?> | <a href="?page=buat-laporan&edit=<?=$r['id']?>">Edit</a> <form method="post" style="display:inline" onsubmit="return confirm('Hapus laporan ini?')"><input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>"><input type="hidden" name="action" value="hapus"><input type="hidden" name="id" value="<?=$r['id']?>"><button type="submit" class="muted" style="border:0;background:none">Hapus</button></form><?php endif;?></td></tr>
@@ -201,3 +202,11 @@ if(table_has_column($pdo,'notifikasi','id')){$n=$pdo->prepare("SELECT 'Notifikas
 
 </section></main>
 <?php require __DIR__.'/../includes/footer.php'; ?>
+=======
+<div class="stats-grid dashboard-stats"><div class="stat-card"><i class="fa-solid fa-magnifying-glass"></i><strong><?=e($lostCount)?></strong><span>Laporan Hilang</span></div><div class="stat-card"><i class="fa-solid fa-hand-holding"></i><strong><?=e($foundCount)?></strong><span>Laporan Ditemukan</span></div><div class="stat-card"><i class="fa-solid fa-hand"></i><strong><?=e($claimCount)?></strong><span>Pengajuan Klaim</span></div></div>
+<h2>Laporan Terbaru</h2><div class="table-wrap"><table class="table"><thead><tr><th>Barang</th><th>Jenis</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead><tbody>
+<?php if(!$rows):?><tr><td colspan="5">Belum ada laporan.</td></tr><?php endif;?><?php foreach($rows as$row):?><tr><td><?=e($row['nama_barang'])?></td><td><?=e($row['jenis_laporan'])?></td><td><span class="badge <?=str_starts_with($row['status'],'Menunggu')?'badge-pending':($row['status']==='Selesai'?'badge-found':'badge-pending')?>"><?=e($row['status'])?></span></td><td><?=e(date('d M Y',strtotime($row['created_at'])))?></td><td><a class="muted" href="<?=e(base_url('pages/detail-barang.php?id='.$row['id']))?>">Detail</a><?php if($row['status']==='Menunggu Verifikasi'):?> <a class="muted" href="<?=e(base_url('pages/laporan.php?id='.$row['id']))?>">Edit</a> <a class="muted" href="?action=hapus&id=<?=$row['id']?>" onclick="return confirm('Hapus laporan ini?')">Hapus</a><?php endif;?></td></tr><?php endforeach;?>
+</tbody></table></div>
+<section class="dashboard-section"><h2 id="klaim">Riwayat Klaim</h2><div class="table-wrap"><table class="table"><thead><tr><th>Barang</th><th>Status Klaim</th><th>Tanggal</th></tr></thead><tbody><?php if(!$claimsList):?><tr><td colspan="3">Belum ada pengajuan klaim.</td></tr><?php endif;?><?php foreach($claimsList as$claim):?><tr><td><?=e($claim['nama_barang'])?></td><td><?=e($claim['status'])?></td><td><?=e(date('d M Y',strtotime($claim['created_at'])))?></td></tr><?php endforeach;?></tbody></table></div></section>
+</section></main><?php require __DIR__.'/../includes/footer.php'; ?>
+>>>>>>> dac819d9c4ad5e88e3da0030c7e9c74ac508295b
