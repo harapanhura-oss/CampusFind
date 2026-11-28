@@ -2,7 +2,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   const currentPath=window.location.pathname.replace(/\/+$/, '');
   document.querySelectorAll('.nav-menu > a').forEach(link=>{
     const linkPath=new URL(link.href).pathname.replace(/\/+$/, '');
-    if(linkPath===currentPath || (currentPath.endsWith('/index.php') && linkPath.endsWith('/CampusFind'))) {
+    const isHome=currentPath.endsWith('/') || currentPath.endsWith('/index.php');
+    if(linkPath===currentPath || (isHome && linkPath.endsWith('/CampusFind')) || (isHome && linkPath.endsWith('/index.php'))) {
       link.classList.add('active');
     }
   });
@@ -15,7 +16,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.toggle-password').forEach(button=>{
     button.addEventListener('click',()=>{
       const input=document.querySelector(button.dataset.target);
-      if(input){input.type=input.type==='password'?'text':'password';button.classList.toggle('fa-eye-slash');}
+      if(input){
+        const visible=input.type==='password';
+        input.type=visible?'text':'password';
+        button.setAttribute('aria-pressed',String(visible));
+        button.setAttribute('aria-label',visible?'Sembunyikan password':'Tampilkan password');
+        const icon=button.querySelector('i');
+        if(icon){
+          icon.classList.toggle('fa-eye',!visible);
+          icon.classList.toggle('fa-eye-slash',visible);
+        }
+      }
     });
   });
   document.querySelectorAll('.tab').forEach(tab=>{
@@ -33,5 +44,32 @@ document.addEventListener('DOMContentLoaded',()=>{
       const preview=document.querySelector(input.dataset.preview);
       if(input.files[0]&&preview){preview.src=URL.createObjectURL(input.files[0]);preview.style.display='block';}
     });
+  });
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealElements=document.querySelectorAll('.reveal');
+  if(reduceMotion||!('IntersectionObserver' in window)||!document.querySelector('.home-page')){
+    revealElements.forEach(element=>element.classList.add('visible'));
+  }else{
+    const revealObserver=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -24px 0px'});
+    revealElements.forEach(element=>revealObserver.observe(element));
+  }
+  document.querySelectorAll('[data-count]').forEach(element=>{
+    const target=Number(element.dataset.count)||0;
+    if(reduceMotion||target===0){element.textContent=target;return;}
+    const duration=800;
+    const started=performance.now();
+    const update=(now)=>{
+      const progress=Math.min((now-started)/duration,1);
+      element.textContent=Math.round(target*(1-Math.pow(1-progress,3)));
+      if(progress<1)requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
   });
 });

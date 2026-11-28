@@ -14,6 +14,7 @@ if($editId){
     if(!$editData){$error='Laporan tidak dapat diedit karena bukan milik Anda atau sudah diproses.';$editId=0;}
 }
 if ($_SERVER['REQUEST_METHOD']==='POST') {
+    require_csrf();
     $jenis=$_POST['jenis_laporan']??'Kehilangan';
     $nama=trim($_POST['nama_barang']??''); $kategori=(int)($_POST['kategori_id']??0); $merek=trim($_POST['merek']??'');
     $warna=trim($_POST['warna']??''); $tanggal=$_POST['tanggal_kejadian']??''; $lokasi=trim($_POST['lokasi']??''); $deskripsi=trim($_POST['deskripsi']??'');
@@ -53,6 +54,11 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
                 $stmt->execute([$_SESSION['user_id'],$kategori,$jenis,$nama,$deskripsi,$lokasi,$tanggal,$foto]);
             }
             $id=$pdo->lastInsertId(); flash('success','Laporan berhasil dikirim dan menunggu verifikasi.');
+            create_notification($pdo, (int)$_SESSION['user_id'], 'Laporan Anda berhasil dikirim dan menunggu verifikasi.');
+            $adminRows=$pdo->query("SELECT id FROM users WHERE role='admin'")->fetchAll();
+            foreach($adminRows as$admin){
+                create_notification($pdo, (int)$admin['id'], 'Ada laporan barang baru yang menunggu verifikasi.');
+            }
             }
             redirect(base_url('pages/detail-barang.php?id='.$id));
         }
@@ -66,6 +72,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     <div>
     <div class="tabs"><button class="tab active" data-tab="hilang">Barang Hilang</button><button class="tab" data-tab="ditemukan">Barang Ditemukan</button></div>
     <form class="contact-card" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>">
         <input type="hidden" name="edit_id" value="<?= $editId ?>">
         <input type="hidden" name="jenis_laporan" id="jenis_laporan" value="Kehilangan">
         <div class="tab-panel active" id="hilang"><div class="form-grid">
@@ -85,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
             <div class="form-group"><label>Lokasi Ditemukan</label><input class="form-control" name="lokasi" value="<?=e($editData['lokasi']??'')?>" required></div>
         </div></div>
         <div class="form-group"><label>Deskripsi atau Ciri Khusus</label><textarea class="form-control" name="deskripsi" rows="4" required><?=e($editData['deskripsi']??'')?></textarea></div>
-        <div class="form-group"><label>Foto Barang</label><input class="form-control" type="file" name="foto" accept=".jpg,.jpeg,.png,.webp" data-preview="#photo-preview"><img id="photo-preview" style="display:none;width:180px;height:130px;object-fit:cover;border-radius:10px;margin-top:10px"></div>
+        <div class="form-group"><label>Foto Barang</label><input class="form-control" type="file" name="foto" accept=".jpg,.jpeg,.png,.webp" data-preview="#photo-preview"><img id="photo-preview" class="photo-preview"></div>
         <button class="btn btn-purple"><i class="fa-solid fa-paper-plane"></i> Kirim Laporan</button>
     </form>
     </div>

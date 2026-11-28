@@ -9,12 +9,18 @@
         </button>
         <div class="nav-menu">
             <a href="<?= e(base_url('index.php')) ?>">Beranda</a>
-            <a href="<?= e(base_url('pages/laporan.php')) ?>">Laporan</a>
-            <a href="<?= e(base_url('pages/cari-barang.php')) ?>">Cari Barang</a>
-            <a href="<?= e(base_url('pages/tentang.php')) ?>">Tentang</a>
-            <a href="<?= e(base_url('pages/bantuan.php')) ?>">Bantuan</a>
             <?php if (!empty($_SESSION['user_id'])): ?>
-                <a class="btn btn-small" href="<?= e(base_url('pages/dashboard.php')) ?>"><i class="fa-solid fa-user"></i> Dashboard</a>
+                <?php if (($_SESSION['user_role'] ?? '') === 'admin'): ?>
+                    <a href="<?= e(base_url('pages/cari-barang.php')) ?>">Cari Barang</a>
+                    <a href="<?= e(base_url('admin/dashboard.php')) ?>">Dashboard Admin</a>
+                    <a href="<?= e(base_url('pages/profil.php')) ?>">Profil Admin</a>
+                <?php else: ?>
+                    <a href="<?= e(base_url('pages/cari-barang.php')) ?>">Cari Barang</a>
+                    <a href="<?= e(base_url('pages/tentang.php')) ?>">Tentang</a>
+                    <a href="<?= e(base_url('pages/bantuan.php')) ?>">Bantuan</a>
+                    <a href="<?= e(base_url('pages/profil.php')) ?>">Profil</a>
+                <?php endif; ?>
+                <a class="nav-login" href="<?= e(base_url('logout.php')) ?>">Logout</a>
             <?php else: ?>
                 <a class="nav-login" href="<?= e(base_url('pages/login.php')) ?>">Masuk</a>
                 <a class="btn btn-small" href="<?= e(base_url('pages/register.php')) ?>">Daftar</a>

@@ -10,7 +10,8 @@ require_once __DIR__ . '/functions.php';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="<?= e(base_url('assets/css/style.css')) ?>" rel="stylesheet">
+    <link href="<?= e(base_url('assets/css/style.css')) ?>?v=<?= filemtime(__DIR__ . '/../assets/css/style.css') ?>" rel="stylesheet">
+    <link href="<?= e(base_url('assets/css/theme-peach.css')) ?>?v=<?= filemtime(__DIR__ . '/../assets/css/theme-peach.css') ?>" rel="stylesheet">
     <?php if (!empty($extraCss)): ?><link href="<?= e(base_url($extraCss)) ?>" rel="stylesheet"><?php endif; ?>
 </head>
 <body>

@@ -14,5 +14,6 @@
     <div class="copyright">© <?= date('Y') ?> CampusFind. Semua hak dilindungi.</div>
 </footer>
 <script src="<?= e(base_url('assets/js/script.js')) ?>"></script>
+<script src="<?= e(base_url('assets/js/doodle-animation.js')) ?>"></script>
 </body>
 </html>
