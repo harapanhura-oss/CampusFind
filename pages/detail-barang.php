@@ -74,14 +74,11 @@ if($_SERVER['REQUEST_METHOD']==='POST'&&isset($_POST['claim'])){
  <?php endif;?>
  </div>
 </div>
-<<<<<<< HEAD
 <?php if($item['jenis_laporan']==='Ditemukan' && $item['status']!=='Selesai' && !$isOwner): ?>
 <form id="claim-form" class="contact-card claim-form-hidden" method="post"><input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>"><input type="hidden" name="claim" value="1"><div class="form-group"><label>Keterangan kepemilikan</label><textarea class="form-control" name="keterangan" rows="4" required></textarea></div><button class="btn btn-purple">Kirim Pengajuan Klaim</button></form>
 <?php endif;?>
 <?php if($recommendations):?>
 <section class="dashboard-section"><h2>Rekomendasi Barang yang Mungkin Sesuai</h2><p class="muted">Rekomendasi otomatis bukan bukti kepastian. Verifikasi tetap diperlukan.</p><div class="item-grid"><?php foreach($recommendations as$candidate):?><article class="item-card"><div class="item-body"><span class="badge"><?=e($candidate['jenis_laporan'])?></span><h3><?=e($candidate['nama_barang'])?></h3><p class="muted"><?=e($candidate['lokasi']??'-')?> - skor kecocokan <?=e((string)$candidate['_match_score'])?>%</p><a class="btn btn-outline" href="<?=e(base_url('pages/detail-barang.php?id='.$candidate['id']))?>">Lihat Detail</a></div></article><?php endforeach;?></div></section>
 <?php endif;?>
-=======
-<form id="claim-form" class="contact-card claim-form-hidden" method="post"><input type="hidden" name="claim" value="1"><div class="form-group"><label>Keterangan kepemilikan</label><textarea class="form-control" name="keterangan" rows="4" required></textarea></div><button class="btn btn-purple">Kirim Pengajuan Klaim</button></form>
->>>>>>> dac819d9c4ad5e88e3da0030c7e9c74ac508295b
 </div></main><?php require __DIR__.'/../includes/footer.php'; ?>
+

@@ -64,17 +64,10 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
         <h1>Masuk ke Akun Anda</h1><p class="muted">Gunakan email atau NIM untuk melanjutkan</p>
         <?php if($message=flash('success')): ?><div class="alert alert-success"><?= e($message) ?></div><?php endif; ?>
         <?php if($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
-<<<<<<< HEAD
         <div class="form-group"><label for="login-identity">Email atau NIM</label><input class="form-control" id="login-identity" name="identity" value="<?= e($_POST['identity']??'') ?>" autocomplete="username" required></div>
         <div class="form-group"><label for="login-password">Password</label><div class="password-wrap"><input class="form-control" type="password" name="password" id="login-password" autocomplete="current-password" required><button type="button" class="toggle-password" data-target="#login-password" aria-label="Tampilkan password" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button></div></div>
         <div class="form-group auth-options"><label><input type="checkbox" name="remember" value="1"> Ingat Saya</label><a href="<?=e(base_url('pages/lupa-password.php'))?>">Lupa Password?</a></div>
         <button class="btn btn-purple auth-submit" type="submit" data-loading-label="Memproses...">Masuk</button>
-=======
-        <div class="form-group"><label>Email atau NIM</label><input class="form-control" name="identity" value="<?= e($_POST['identity']??'') ?>" required></div>
-        <div class="form-group"><label>Password</label><div class="password-wrap"><input class="form-control" type="password" name="password" id="login-password" required><button type="button" class="toggle-password" data-target="#login-password"><i class="fa-solid fa-eye"></i></button></div></div>
-        <div class="form-group auth-options"><label><input type="checkbox" name="remember"> Ingat Saya</label><a href="#">Lupa Password?</a></div>
-        <button class="btn btn-purple auth-submit">Masuk</button>
->>>>>>> dac819d9c4ad5e88e3da0030c7e9c74ac508295b
         <p class="auth-switch">Belum punya akun? <a href="<?= e(base_url('pages/register.php')) ?>"><strong>Daftar Sekarang</strong></a></p>
     </form></div>
 </main>
@@ -82,3 +75,4 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
 <script src="<?=e(base_url('assets/js/doodle-animation.js'))?>"></script>
 </body>
 </html>
+
