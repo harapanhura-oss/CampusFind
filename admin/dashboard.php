@@ -4,12 +4,33 @@ require_once __DIR__.'/../includes/functions.php';
 require_admin();
 $pageTitle='Admin - CampusFind';
 
+// Pastikan kolom status, foto, dan alasan pada tabel klaim_barang tersedia & bertipe VARCHAR(50)
+if (!table_has_column($pdo, 'klaim_barang', 'status')) {
+    try {
+        $pdo->exec("ALTER TABLE klaim_barang ADD COLUMN status VARCHAR(50) NOT NULL DEFAULT 'Menunggu'");
+    } catch (PDOException $e) {}
+} else {
+    try {
+        $pdo->exec("ALTER TABLE klaim_barang MODIFY status VARCHAR(50) NOT NULL DEFAULT 'Menunggu'");
+    } catch (PDOException $e) {}
+}
+if (!table_has_column($pdo, 'klaim_barang', 'foto')) {
+    try {
+        $pdo->exec("ALTER TABLE klaim_barang ADD COLUMN foto VARCHAR(255) NULL AFTER keterangan");
+    } catch (PDOException $e) {}
+}
+if (!table_has_column($pdo, 'klaim_barang', 'alasan')) {
+    try {
+        $pdo->exec("ALTER TABLE klaim_barang ADD COLUMN alasan TEXT NULL AFTER status");
+    } catch (PDOException $e) {}
+}
+
 if(isset($_POST['action'],$_POST['id'])){
     require_csrf();
     $id=(int)$_POST['id'];
     
     if($_POST['action']==='status'){
-        $status=$_POST['status'];
+        $status=$_POST['status']??'';
         if(in_array($status,['Menunggu Verifikasi','Terverifikasi','Diproses','Selesai','Ditolak','Diarsipkan'],true)){
             $stmt=$pdo->prepare("UPDATE laporan_barang SET status=? WHERE id=?");
             $stmt->execute([$status,$id]);
@@ -37,7 +58,7 @@ if(isset($_POST['action'],$_POST['id'])){
     }
     
     if($_POST['action']==='klaim'){
-        $status=$_POST['status'];
+        $status=$_POST['status']??'';
         if(in_array($status,['Menunggu','Menunggu Verifikasi','Disetujui','Ditolak','Dalam Proses Pengembalian','Selesai'],true)){
             $alasan=trim($_POST['alasan']??'');
             if(table_has_column($pdo,'klaim_barang','alasan')){
@@ -62,10 +83,10 @@ if(isset($_POST['action'],$_POST['id'])){
             $claim=$claimOwner->fetch();
             
             if($claim){
-                create_notification($pdo,(int)$claim['user_id'],'Status klaim untuk '.$claim['nama_barang'].' diperbarui menjadi '.$status.'.');
+                create_notification($pdo,(int)$claim['user_id'],'Status pengajuan untuk '.$claim['nama_barang'].' diperbarui menjadi '.$status.'.');
             }
         }
-        flash('success','Status klaim berhasil diperbarui.');
+        flash('success','Status klaim/penemuan berhasil diperbarui.');
     }
 
     redirect(base_url('admin/dashboard.php'));
@@ -84,7 +105,7 @@ $totalReports=$pdo->query("SELECT COUNT(*) FROM laporan_barang")->fetchColumn();
 $totalClaims=$pdo->query("SELECT COUNT(*) FROM klaim_barang")->fetchColumn();
 $waitingClaims=$pdo->query("SELECT COUNT(*) FROM klaim_barang WHERE status='Menunggu'")->fetchColumn();
 $reports=$pdo->query("SELECT l.*,u.nama,k.nama_kategori FROM laporan_barang l LEFT JOIN users u ON u.id=l.user_id LEFT JOIN kategori k ON k.id=l.kategori_id ORDER BY l.created_at DESC LIMIT 30")->fetchAll();
-$claims=$pdo->query("SELECT k.*,l.nama_barang,u.nama FROM klaim_barang k JOIN laporan_barang l ON l.id=k.laporan_id JOIN users u ON u.id=k.user_id ORDER BY k.created_at DESC LIMIT 30")->fetchAll();
+$claims=$pdo->query("SELECT k.*,l.nama_barang,l.jenis_laporan,u.nama FROM klaim_barang k JOIN laporan_barang l ON l.id=k.laporan_id JOIN users u ON u.id=k.user_id ORDER BY k.created_at DESC LIMIT 30")->fetchAll();
 ?>
 
 <nav class="navbar">
@@ -158,16 +179,18 @@ $claims=$pdo->query("SELECT k.*,l.nama_barang,u.nama FROM klaim_barang k JOIN la
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach($reports as $r):?>
+                    <?php foreach($reports as $r):
+                        $rStatus = $r['status'] ?? 'Menunggu Verifikasi';
+                    ?>
                         <tr>
-                            <td><?=e($r['nama'])?></td>
-                            <td><?=e($r['nama_barang'])?></td>
-                            <td><?=e($r['jenis_laporan'])?></td>
+                            <td><?=e($r['nama']??'-')?></td>
+                            <td><?=e($r['nama_barang']??'-')?></td>
+                            <td><?=e($r['jenis_laporan']??'-')?></td>
                             <td><?=e($r['nama_kategori']??'-')?></td>
                             <td><?=e(date('d M Y',strtotime($r['tanggal_kejadian']??$r['created_at'])))?></td>
                             <td>
-                                <span class="badge <?=$r['status']==='Selesai'?'badge-found':($r['status']==='Menunggu Verifikasi'?'badge-pending':'badge-found')?>">
-                                    <?=e($r['status'])?>
+                                <span class="badge <?=$rStatus==='Selesai'?'badge-found':($rStatus==='Menunggu Verifikasi'?'badge-pending':'badge-found')?>">
+                                    <?=e($rStatus)?>
                                 </span>
                             </td>
                             <td>
@@ -180,7 +203,7 @@ $claims=$pdo->query("SELECT k.*,l.nama_barang,u.nama FROM klaim_barang k JOIN la
                                         <input type="hidden" name="id" value="<?=$r['id']?>">
                                         <select name="status" class="form-control">
                                             <?php foreach(['Menunggu Verifikasi','Terverifikasi','Diproses','Selesai','Ditolak','Diarsipkan'] as $status):?>
-                                                <option <?=$r['status']===$status?'selected':''?>><?=e($status)?></option>
+                                                <option <?=$rStatus===$status?'selected':''?>><?=e($status)?></option>
                                             <?php endforeach;?>
                                         </select>
                                         <input class="form-control" name="alasan" placeholder="Alasan penolakan (jika ditolak)" value="">
@@ -201,37 +224,65 @@ $claims=$pdo->query("SELECT k.*,l.nama_barang,u.nama FROM klaim_barang k JOIN la
         </div>
 
         <section class="dashboard-section">
-            <h2 id="klaim">Verifikasi Klaim</h2>
+            <h2 id="klaim">Verifikasi Klaim & Penemuan</h2>
             <div class="table-wrap">
                 <table class="table">
                     <thead>
                         <tr>
                             <th>Pengaju</th>
                             <th>Barang</th>
+                            <th>Keterangan</th>
+                            <th>Foto Bukti</th>
                             <th>Status</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach($claims as $c):?>
+                        <?php foreach($claims as $c):
+                            $cStatus = $c['status'] ?? 'Menunggu';
+                        ?>
                             <tr>
-                                <td><?=e($c['nama'])?></td>
-                                <td><?=e($c['nama_barang'])?></td>
-                                <td><?=e($c['status'])?></td>
+                                <td><?=e($c['nama']??'-')?></td>
                                 <td>
-                                    <a href="<?=e(base_url('pages/detail-barang.php?id='.$c['laporan_id']))?>">Detail</a>
-                                    <form class="table-form" method="post">
-                                        <input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>">
-                                        <input type="hidden" name="action" value="klaim">
-                                        <input type="hidden" name="id" value="<?=$c['id']?>">
-                                        <select name="status" class="form-control">
-                                            <?php foreach(['Menunggu','Menunggu Verifikasi','Disetujui','Ditolak','Dalam Proses Pengembalian','Selesai'] as $status):?>
-                                                <option <?=$c['status']===$status?'selected':''?>><?=e($status)?></option>
-                                            <?php endforeach;?>
-                                        </select>
-                                        <input class="form-control" name="alasan" placeholder="Keputusan / alasan">
-                                        <button class="btn btn-small">Simpan</button>
-                                    </form>
+                                    <?=e($c['nama_barang']??'-')?><br>
+                                    <span class="badge <?=($c['jenis_laporan']??'')==='Kehilangan'?'badge-lost':'badge-found'?>">
+                                        <?=($c['jenis_laporan']??'')==='Kehilangan'?'Penemuan':'Klaim'?>
+                                    </span>
+                                </td>
+                                <td><?=nl2br(e($c['keterangan']??'-'))?></td>
+                                <td>
+                                    <?php if(!empty($c['foto'])):?>
+                                        <a href="<?=e(base_url('uploads/klaim/'.$c['foto']))?>" target="_blank">
+                                            <img src="<?=e(base_url('uploads/klaim/'.$c['foto']))?>" alt="Bukti" style="width:64px;height:48px;object-fit:cover;border-radius:6px;">
+                                        </a>
+                                    <?php else:?>
+                                        <span class="muted">-</span>
+                                    <?php endif;?>
+                                </td>
+                                <td>
+                                    <span class="badge <?=($cStatus==='Selesai'||$cStatus==='Disetujui')?'badge-found':($cStatus==='Ditolak'?'badge-lost':'badge-pending')?>">
+                                        <?=e($cStatus)?>
+                                    </span>
+                                    <?php if(!empty($c['alasan'])):?>
+                                        <div style="margin-top:4px;font-size:12px;"><?=e($c['alasan'])?></div>
+                                    <?php endif;?>
+                                </td>
+                                <td>
+                                    <div class="table-actions">
+                                        <a href="<?=e(base_url('pages/detail-barang.php?id='.$c['laporan_id']))?>">Detail</a>
+                                        <form class="table-form" method="post">
+                                            <input type="hidden" name="csrf_token" value="<?=e(csrf_token())?>">
+                                            <input type="hidden" name="action" value="klaim">
+                                            <input type="hidden" name="id" value="<?=$c['id']?>">
+                                            <select name="status" class="form-control">
+                                                <?php foreach(['Menunggu','Menunggu Verifikasi','Disetujui','Ditolak','Dalam Proses Pengembalian','Selesai'] as $status):?>
+                                                    <option <?=$cStatus===$status?'selected':''?>><?=e($status)?></option>
+                                                <?php endforeach;?>
+                                            </select>
+                                            <input class="form-control" name="alasan" placeholder="Keputusan / alasan">
+                                            <button class="btn btn-small">Simpan</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         <?php endforeach;?>
