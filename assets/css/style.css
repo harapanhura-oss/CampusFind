@@ -381,3 +381,11 @@ textarea.form-control{min-height:112px;resize:vertical}
 .auth-switch a{color:#00D9FF}
 .profile-meta{display:flex;gap:24px;margin:18px 0;color:#CDEEFF}
 
+/* Khusus tulisan menu navbar atas (Beranda sampai Dashboard & Logout) menjadi hitam */
+header.navbar .nav-inner .nav-menu > a:not(.btn):not(.btn-purple),
+.navbar .nav-inner .nav-menu a:not(.btn):not(.btn-purple),
+.navbar .nav-menu a:not(.btn):not(.btn-purple) span,
+.navbar .nav-menu a:not(.btn):not(.btn-purple) i {
+  color: #1B1722 !important;
+  opacity: 1 !important;
+}
