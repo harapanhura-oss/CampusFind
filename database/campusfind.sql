@@ -42,7 +42,9 @@ CREATE TABLE IF NOT EXISTS klaim_barang (
   laporan_id INT NOT NULL,
   user_id INT NOT NULL,
   keterangan TEXT NOT NULL,
-  status ENUM('Menunggu','Disetujui','Ditolak') NOT NULL DEFAULT 'Menunggu',
+  foto VARCHAR(255) NULL,
+  status VARCHAR(50) NOT NULL DEFAULT 'Menunggu',
+  alasan TEXT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (laporan_id) REFERENCES laporan_barang(id) ON DELETE CASCADE,
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
@@ -68,8 +70,11 @@ ALTER TABLE laporan_barang
   MODIFY status VARCHAR(50) NOT NULL DEFAULT 'Menunggu Verifikasi';
 
 UPDATE laporan_barang SET status='Diproses' WHERE status='Proses';
-ALTER TABLE laporan_barang
-  MODIFY status ENUM('Menunggu Verifikasi','Diproses','Selesai') NOT NULL DEFAULT 'Menunggu Verifikasi';
+
+ALTER TABLE klaim_barang
+  ADD COLUMN IF NOT EXISTS foto VARCHAR(255) NULL AFTER keterangan,
+  MODIFY status VARCHAR(50) NOT NULL DEFAULT 'Menunggu',
+  ADD COLUMN IF NOT EXISTS alasan TEXT NULL AFTER status;
 
 INSERT IGNORE INTO kategori (nama_kategori) VALUES
 ('Elektronik'), ('Dokumen'), ('Pakaian'), ('Tas & Dompet'),
