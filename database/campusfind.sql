@@ -1,5 +1,3 @@
-CREATE DATABASE IF NOT EXISTS campusfind_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE campusfind_db;
 
 CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
