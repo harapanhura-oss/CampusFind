@@ -1,2 +1,4 @@
 uploads/barang/*
 !uploads/barang/.gitkeep
+
+.env

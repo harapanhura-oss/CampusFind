@@ -5,9 +5,21 @@ Platform informasi interaktif yang membantu pencarian dan pengembalian barang hi
 1. Jalankan Apache dan MySQL melalui XAMPP.
 2. Buat database dan impor `database/campusfind.sql` melalui phpMyAdmin.
 3. Letakkan folder project di `htdocs/CampusFind`.
-4. Akses `http://localhost/CampusFind/`.
+4. Salin `.env.example` menjadi `.env`, lalu sesuaikan `DB_HOST`, `DB_PORT`,
+   `DB_NAME`, `DB_USER`, dan `DB_PASS` dengan MySQL di komputer tersebut.
+   Contoh di PowerShell: `Copy-Item .env.example .env`.
+5. Akses `http://localhost/CampusFind/`.
 
-Konfigurasi database dapat diubah melalui environment variable atau langsung di `config/database.php`.
+Jangan commit `.env`; file tersebut berisi konfigurasi lokal dan diabaikan Git.
+`.env.example` adalah template bersama. Setiap komputer perlu memiliki salinan
+`.env` sendiri. Dengan database lokal, data tidak otomatis tersinkron antar
+komputer. Agar teman melihat data yang sama, semua komputer harus diarahkan ke
+database MySQL bersama yang dapat diakses melalui jaringan; isi `DB_HOST`,
+`DB_PORT`, `DB_NAME`, `DB_USER`, dan `DB_PASS` dengan konfigurasi dari
+administrator database tersebut. Jangan menaruh kredensial database bersama
+di repository.
+
+Konfigurasi database juga dapat diberikan melalui environment variable.
 
 Untuk memperbarui database lama secara aman, impor
 `database/migration_security_crud.sql` sekali setelah import database awal.
